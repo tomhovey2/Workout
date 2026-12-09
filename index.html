@@ -6,112 +6,82 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#0f1012">
-<title>Lift Tracker</title>
+<title>KB Complex</title>
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   :root {
-    --bg: #0f1012;
-    --surface: #18191c;
-    --surface-2: #202226;
-    --line: #2b2d32;
-    --text: #ecedef;
-    --muted: #93969e;
-    --dim: #5d6067;
-    --iron: #8f9bb3;
-    --iron-deep: #6b7794;
-    --rust: #c9623f;
-    --good: #7fb37a;
-    --upper-c: #8f9bb3;
-    --abs-c: #c9623f;
-    --lower-c: #6b8f6b;
+    --bg: #0f1012; --surface: #18191c; --surface-2: #202226; --line: #2b2d32;
+    --text: #ecedef; --muted: #93969e; --dim: #5d6067;
+    --iron: #8f9bb3; --iron-deep: #6b7794; --rust: #c9623f; --good: #7fb37a;
   }
   html, body { background: var(--bg); color: var(--text); min-height: 100%; }
   body {
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
-    -webkit-font-smoothing: antialiased;
-    max-width: 640px; margin: 0 auto;
+    -webkit-font-smoothing: antialiased; max-width: 640px; margin: 0 auto;
     padding: env(safe-area-inset-top) 18px calc(110px + env(safe-area-inset-bottom));
   }
-
   header { padding: 28px 0 6px; }
   .brand { font-size: 28px; font-weight: 800; letter-spacing: -0.03em; }
   .tagline { font-size: 11.5px; color: var(--dim); letter-spacing: 0.14em; text-transform: uppercase; margin-top: 7px; font-weight: 600; }
 
-  /* Split bar */
-  .splitbar {
-    margin-top: 20px; display: flex; height: 10px; border-radius: 6px; overflow: hidden;
-    border: 1px solid var(--line);
-  }
-  .splitbar div:nth-child(1) { background: var(--upper-c); flex: 60; }
-  .splitbar div:nth-child(2) { background: var(--abs-c); flex: 30; }
-  .splitbar div:nth-child(3) { background: var(--lower-c); flex: 10; }
-  .splitkey { display: flex; gap: 16px; margin-top: 9px; font-size: 11px; color: var(--muted); }
-  .splitkey span { display: inline-flex; align-items: center; gap: 5px; }
-  .dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
-
-  /* Nav tabs */
-  .tabs {
-    display: flex; gap: 6px; margin-top: 22px;
-    background: var(--surface); border: 1px solid var(--line);
-    border-radius: 13px; padding: 5px;
-  }
-  .tab {
-    flex: 1; text-align: center; padding: 10px 4px; border-radius: 9px;
-    font-size: 13px; font-weight: 600; color: var(--muted);
-    background: transparent; border: none; cursor: pointer;
-    transition: all 0.18s ease; white-space: nowrap;
-  }
+  .tabs { display: flex; gap: 6px; margin-top: 22px; background: var(--surface); border: 1px solid var(--line); border-radius: 13px; padding: 5px; }
+  .tab { flex: 1; text-align: center; padding: 10px 4px; border-radius: 9px; font-size: 13px; font-weight: 600; color: var(--muted); background: transparent; border: none; cursor: pointer; }
   .tab.active { background: var(--iron-deep); color: #0f1012; }
 
-  .section { margin-top: 22px; animation: fade 0.25s ease; }
+  .section { margin-top: 20px; animation: fade 0.25s ease; }
   @keyframes fade { from { opacity:0; transform: translateY(5px);} to {opacity:1; transform:none;} }
   .section-intro { font-size: 12.5px; color: var(--muted); line-height: 1.5; margin-bottom: 16px; }
 
-  /* Day picker (for Train tab) */
-  .daypicker { display: flex; gap: 8px; margin-bottom: 18px; }
-  .daybtn {
-    flex: 1; padding: 11px 6px; text-align: center; border-radius: 12px;
-    background: var(--surface); border: 1px solid var(--line); color: var(--muted);
-    font-size: 13px; font-weight: 700; cursor: pointer; transition: all 0.15s;
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 15px; padding: 14px 15px; margin-bottom: 12px; }
+  .setup { display: flex; gap: 12px; align-items: flex-end; }
+  .field { flex: 1; min-width: 0; }
+  .field label, .mini-label { display: block; font-size: 10px; font-weight: 700; color: var(--dim); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 6px; }
+  input[type=text], select {
+    width: 100%; background: var(--bg); border: 1px solid var(--line); border-radius: 9px;
+    color: var(--text); font-size: 14px; font-weight: 600; padding: 9px 10px; font-family: inherit; min-width: 0;
   }
-  .daybtn.active { background: var(--iron-deep); color: #0f1012; border-color: var(--iron-deep); }
+  input:focus, select:focus { outline: none; border-color: var(--iron-deep); }
+  select { appearance: none; -webkit-appearance: none; }
+  .stepper { display: flex; align-items: center; gap: 4px; background: var(--bg); border: 1px solid var(--line); border-radius: 9px; padding: 3px; }
+  .stepper button { width: 34px; height: 32px; border: none; border-radius: 7px; background: var(--surface-2); color: var(--text); font-size: 17px; font-weight: 700; cursor: pointer; }
+  .stepper span { min-width: 28px; text-align: center; font-weight: 800; font-size: 15px; }
 
-  .group-label {
-    font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em;
-    margin: 20px 2px 10px; display: flex; align-items: center; gap: 7px;
-  }
-  .group-label.upper { color: var(--upper-c); }
-  .group-label.abs { color: var(--abs-c); }
-  .group-label.lower { color: var(--lower-c); }
-  .group-label:first-of-type { margin-top: 2px; }
+  .progress { margin: 4px 0 16px; }
+  .progress-top { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); font-weight: 600; margin-bottom: 7px; }
+  .bar { height: 8px; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+  .bar div { height: 100%; background: var(--good); width: 0; transition: width 0.25s ease; }
 
-  /* Exercise card */
-  .ex {
-    background: var(--surface); border: 1px solid var(--line);
-    border-radius: 15px; padding: 14px 15px; margin-bottom: 9px;
-  }
-  .ex-top { display: flex; align-items: center; gap: 13px; cursor: pointer; user-select: none; }
-  .check {
-    width: 24px; height: 24px; border-radius: 8px; flex-shrink: 0;
-    border: 2px solid var(--line); position: relative; transition: all 0.18s ease;
-  }
-  .ex.done .check { background: var(--good); border-color: var(--good); }
+  .round-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 11px; }
+  .round-title { font-size: 16px; font-weight: 800; letter-spacing: -0.02em; }
+  .round-flag { font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--dim); }
+  .round.complete { border-color: var(--good); }
+  .round.complete .round-flag { color: var(--good); }
+
+  .step { padding: 11px 0; border-top: 1px solid var(--line); }
+  .step:first-of-type { border-top: none; padding-top: 0; }
+  .step-top { display: flex; align-items: center; gap: 12px; cursor: pointer; user-select: none; }
+  .check { width: 24px; height: 24px; border-radius: 8px; flex-shrink: 0; border: 2px solid var(--line); position: relative; transition: all 0.18s ease; }
+  .done > .step-top .check { background: var(--good); border-color: var(--good); }
   .check svg { position: absolute; inset: 0; margin: auto; width: 14px; height: 14px; opacity: 0; transform: scale(0.5); transition: all 0.18s; }
-  .ex.done .check svg { opacity: 1; transform: scale(1); }
-  .ex-body { flex: 1; min-width: 0; }
-  .ex-name { font-size: 14.5px; font-weight: 600; letter-spacing: -0.01em; }
-  .ex.done .ex-name { color: var(--muted); text-decoration: line-through; text-decoration-color: var(--dim); }
-  .ex-dose { font-size: 12px; color: var(--muted); margin-top: 2px; }
-  .info {
-    flex-shrink: 0; width: 22px; height: 22px; border-radius: 50%;
-    border: 1px solid var(--line); color: var(--muted);
-    font-size: 11px; font-weight: 700; display: flex; align-items: center;
-    justify-content: center; font-style: italic;
-  }
-  .ex.show-cue .info { background: var(--iron-deep); color: #0f1012; border-color: var(--iron-deep); }
+  .done > .step-top .check svg { opacity: 1; transform: scale(1); }
+  .step-body { flex: 1; min-width: 0; }
+  .step-name { font-size: 14.5px; font-weight: 600; letter-spacing: -0.01em; }
+  .done > .step-top .step-name { color: var(--muted); }
+  .step-dose { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .tag { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 7px; vertical-align: middle; }
+  .info { flex-shrink: 0; width: 22px; height: 22px; border-radius: 50%; border: 1px solid var(--line); color: var(--muted); font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center; font-style: italic; cursor: pointer; }
+  .info.on { background: var(--iron-deep); color: #0f1012; border-color: var(--iron-deep); }
 
-  .ex-how { max-height: 0; overflow: hidden; transition: max-height 0.3s ease, margin-top 0.3s ease; }
-  .ex.show-cue .ex-how { max-height: 500px; margin-top: 12px; }
+  .drawer { margin-top: 11px; }
+  .mv-list { list-style: none; }
+  .mv { border-bottom: 1px dashed var(--line); }
+  .mv:last-child { border-bottom: none; }
+  .mv-row { display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: var(--muted); padding: 8px 0; cursor: pointer; }
+  .mv-row .nm { display: flex; align-items: center; gap: 9px; }
+  .mv-row .num { width: 18px; height: 18px; border-radius: 50%; background: var(--bg); border: 1px solid var(--iron-deep); color: var(--iron); font-size: 10px; font-weight: 700; display: flex; align-items: center; justify-content: center; font-style: normal; }
+  .mv-row b { color: var(--text); font-weight: 700; }
+  .mv.open .mv-row { color: var(--text); }
+  .mv-detail { padding: 2px 0 12px; }
   .how-label { font-size: 10px; font-weight: 700; color: var(--iron); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 7px; }
   .how-steps { list-style: none; counter-reset: step; }
   .how-steps li { position: relative; padding-left: 24px; margin-bottom: 7px; font-size: 12px; color: var(--muted); line-height: 1.5; }
@@ -121,359 +91,386 @@
     background: var(--bg); border: 1px solid var(--iron-deep); color: var(--iron);
     font-size: 9.5px; font-weight: 700; display: flex; align-items: center; justify-content: center;
   }
-  .how-cue { margin-top: 9px; padding: 9px 11px; background: var(--bg); border-radius: 9px; border-left: 2px solid var(--rust); font-size: 11.5px; color: var(--text); line-height: 1.5; }
-  .how-cue b { color: var(--rust); }
+  .cue { margin-top: 9px; padding: 9px 11px; background: var(--bg); border-radius: 9px; border-left: 2px solid var(--rust); font-size: 11.5px; color: var(--text); line-height: 1.5; }
+  .cue b { color: var(--rust); }
 
-  /* Weight log row */
-  .logrow {
-    margin-top: 11px; padding-top: 11px; border-top: 1px solid var(--line);
-    display: flex; align-items: center; gap: 8px;
-  }
-  .logrow label { font-size: 11px; color: var(--dim); font-weight: 600; white-space: nowrap; }
-  .logrow input {
-    flex: 1; background: var(--bg); border: 1px solid var(--line); border-radius: 9px;
-    color: var(--text); font-size: 14px; font-weight: 600; padding: 8px 10px;
-    font-family: inherit; min-width: 0;
-  }
-  .logrow input:focus { outline: none; border-color: var(--iron-deep); }
-  .logrow .unit { font-size: 11px; color: var(--dim); }
-  .logrow .saved-flag { font-size: 10px; color: var(--good); font-weight: 700; opacity: 0; transition: opacity 0.3s; white-space: nowrap; }
-  .logrow .saved-flag.show { opacity: 1; }
-  .lastweight { margin-top: 7px; font-size: 11px; color: var(--dim); }
-  .lastweight b { color: var(--iron); font-weight: 700; }
+  .inputs { display: flex; gap: 8px; margin-top: 11px; }
+  .inputs .field { flex: 1; }
+  .last { margin-top: 7px; font-size: 11px; color: var(--dim); }
+  .last b { color: var(--iron); font-weight: 700; }
 
-  /* History tab */
-  .hist-toggle { display: flex; gap: 6px; margin-bottom: 16px; }
-  .hist-toggle button {
-    flex: 1; padding: 9px; border-radius: 10px; border: 1px solid var(--line);
-    background: var(--surface); color: var(--muted); font-size: 12.5px; font-weight: 600; cursor: pointer;
-  }
-  .hist-toggle button.active { background: var(--iron-deep); color: #0f1012; border-color: var(--iron-deep); }
-  .hist-card {
-    background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
-    padding: 15px 16px; margin-bottom: 10px;
-  }
-  .hist-ex-name { font-size: 13.5px; font-weight: 700; }
-  .hist-entries { margin-top: 8px; display: flex; flex-direction: column; gap: 5px; }
-  .hist-entry { display: flex; justify-content: space-between; font-size: 12.5px; color: var(--muted); }
-  .hist-entry .d { color: var(--dim); }
-  .hist-entry .w { color: var(--text); font-weight: 600; }
-  .hist-empty { font-size: 12.5px; color: var(--dim); text-align: center; padding: 30px 0; }
-  .hist-trend { font-size: 10.5px; margin-top: 6px; font-weight: 700; }
-  .trend-up { color: var(--good); }
-  .trend-flat { color: var(--dim); }
-  .trend-down { color: var(--rust); }
+  .g-label { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; margin: 20px 2px 10px; color: var(--iron); }
+  .g-label.core { color: var(--rust); }
+  .g-card { padding: 0 15px; }
+  .g-card .mv-row { padding: 13px 0; font-size: 14px; color: var(--text); font-weight: 600; }
+  .g-card .mv-row .sub { font-size: 12px; color: var(--muted); font-weight: 500; }
 
-  .summary-band {
-    background: var(--surface); border: 1px solid var(--line); border-radius: 15px;
-    padding: 16px 18px; margin-bottom: 16px; display: flex; gap: 22px;
-  }
+  .summary-band { background: var(--surface); border: 1px solid var(--line); border-radius: 15px; padding: 16px 18px; margin-bottom: 16px; display: flex; gap: 22px; }
   .summary-stat .num { font-size: 22px; font-weight: 800; line-height: 1; }
   .summary-stat .lbl { font-size: 10px; color: var(--dim); text-transform: uppercase; letter-spacing: 0.08em; margin-top: 5px; }
+  .hist-date { font-size: 13.5px; font-weight: 700; display: flex; justify-content: space-between; }
+  .hist-date span { color: var(--iron); font-weight: 700; }
+  .hist-row { display: flex; justify-content: space-between; gap: 12px; font-size: 12.5px; color: var(--muted); margin-top: 7px; }
+  .hist-row .v { color: var(--text); font-weight: 600; text-align: right; }
+  .trend-up { color: var(--good); font-size: 10.5px; font-weight: 700; margin-top: 8px; }
+  .trend-down { color: var(--rust); font-size: 10.5px; font-weight: 700; margin-top: 8px; }
+  .trend-flat { color: var(--dim); font-size: 10.5px; font-weight: 700; margin-top: 8px; }
+  .hist-empty { font-size: 12.5px; color: var(--dim); text-align: center; padding: 30px 0; line-height: 1.6; }
 
-  .reset-wrap { margin-top: 24px; text-align: center; }
-  .reset {
-    background: transparent; border: 1px solid var(--line); color: var(--muted);
-    font-size: 12.5px; font-weight: 500; padding: 10px 20px; border-radius: 10px; cursor: pointer;
-  }
-  .reset:active { background: var(--surface); }
-
+  .reset-wrap { margin-top: 20px; text-align: center; }
+  .reset { background: transparent; border: 1px solid var(--line); color: var(--muted); font-size: 12.5px; font-weight: 500; padding: 10px 20px; border-radius: 10px; cursor: pointer; }
   footer { text-align: center; font-size: 10.5px; color: var(--dim); margin-top: 30px; line-height: 1.6; }
 </style>
 </head>
 <body>
 <header>
-  <div class="brand">Lift Tracker</div>
+  <div class="brand">KB Complex</div>
 </header>
 
 <div class="tabs">
   <button class="tab active" data-tab="train">Train</button>
+  <button class="tab" data-tab="guide">Guide</button>
   <button class="tab" data-tab="history">History</button>
 </div>
 
 <div id="content"></div>
 
-<footer>Weights save on this device, organized by day logged.<br>Progressive overload — add a little weight or a rep whenever you hit the top of a range.</footer>
+<footer>Logs save on this device, organized by day.<br>Same bell every round &mdash; move up only when all rounds stay clean.</footer>
 
 <script>
-const PLAN = {
-  A: {
-    label: "Day A",
-    items: [
-      { id: "a_bench", name: "DB Bench Press", dose: "4 × 8", cat: "upper",
-        steps: ["Lie on a flat bench, a dumbbell in each hand at chest level.", "Press up until arms are straight, dumbbells over the chest.", "Lower under control until you feel a stretch across the chest.", "4 sets of 8, all sets before moving on."],
-        cue: "<b>Blades retracted into the bench</b> — protects the shoulders and hits the chest better." },
-      { id: "a_cablecrunch", name: "Cable Crunch", dose: "3 × 12–15", cat: "abs",
-        steps: ["Kneel below a high cable with a rope attachment, rope at the back of your neck/shoulders.", "Hips stay fixed — curl your torso down, bringing elbows toward your thighs.", "Squeeze the abs hard at the bottom, control back up.", "3 sets of 12–15."],
-        cue: "<b>Curl from the ribs, not the hips.</b> Flexion-dominant — complements the lower-ab work below." },
-      { id: "a_row", name: "Barbell Row", dose: "4 × 8", cat: "upper",
-        steps: ["Hinge at the hips, flat back, bar hanging at knee height.", "Row the bar to your lower ribs, driving the elbows back.", "Squeeze the shoulder blades, lower under control.", "4 sets of 8 — main back builder."],
-        cue: "<b>Flat back, lead with the elbows.</b> Pull to the lower ribs, not the chest." },
-      { id: "a_hanginglegraise", name: "Hanging Leg Raise", dose: "3 × 10–12", cat: "abs",
-        steps: ["Hang from a pull-up bar, core braced, shoulders engaged (not a dead hang).", "Raise your legs by curling the pelvis up, not just swinging the legs.", "Lower under control — no momentum.", "3 sets of 10–12. Bend the knees if straight legs cause swinging."],
-        cue: "<b>Curl the pelvis, control the descent.</b> Stop the instant you start swinging — reset instead of using momentum." },
-      { id: "a_incline", name: "Incline DB Press", dose: "3 × 10–12", cat: "upper",
-        steps: ["Set a bench to ~30°. Dumbbell in each hand at upper-chest level.", "Press up and slightly together, control back down.", "3 sets of 10–12 — higher reps for muscle growth.", "Lighter than flat bench; focus on the squeeze."],
-        cue: "<b>Hypertrophy reps (10–12).</b> Accessory lift — chase the pump, not a 1-rep max." },
-      { id: "a_kbtrident", name: "Kettlebell Trident", dose: "3 × 10/side", cat: "abs",
-        steps: ["Set up per your usual form for this move.", "Keep the core braced and ribs down throughout.", "Controlled tempo — no rushing through reps.", "3 sets of 10 per side."],
-        cue: "<b>Your call on form here</b> — keep it controlled and brace before each rep." },
-      { id: "a_pulldown", name: "Lat Pulldown or Pull-ups", dose: "3 × 8–10", cat: "upper",
-        steps: ["Pulldown: grip slightly wider than shoulders, chest up, pull the bar to your collarbone.", "Or pull-ups: hang from the bar, pull chest toward it, elbows drive down.", "Control the return to a full stretch either way.", "3 sets of 8–10. Never behind-the-neck."],
-        cue: "<b>Bar/chest to the front, full stretch at the top.</b> Lead with the elbows." },
-      { id: "a_woodchop", name: "Cable Woodchop", dose: "3 × 12/side", cat: "abs",
-        steps: ["Anchor high, pull down and across your body to the opposite hip, rotating the torso.", "Keep hips relatively stable — rotation comes from the core.", "Control the return, don't let the cable snap you back.", "3 sets of 12 per side."],
-        cue: "<b>The oblique on the anchor side drives the rotation.</b> Alternate sides evenly." },
-    ]
-  },
-  B: {
-    label: "Day B",
-    items: [
-      { id: "b_legmaint", name: "Goblet Squat or Deadlift (alternate weekly)", dose: "4×8 or 3×5", cat: "lower",
-        steps: ["Squat week: dumbbell vertical at chest, sit down between hips, chest tall, drive up.", "Deadlift week: bar over mid-foot, flat back, brace hard, drive through the floor.", "Alternate which one you do each week.", "Goblet 4×8, or Deadlift 3×5."],
-        cue: "<b>The 10% leg piece.</b> Just enough to keep the squat/deadlift and hips from regressing." },
-      { id: "b_kbpullthrough", name: "Kettlebell Plank Pull-Through", dose: "3 × 10/side", cat: "abs",
-        steps: ["Set up per your usual form for this move.", "Keep hips level and square — resist the urge to rotate as you move the weight.", "Controlled tempo through the full range.", "3 sets of 10 per side."],
-        cue: "<b>Your call on form here</b> — the challenge is keeping the hips still while the weight moves." },
-      { id: "b_ohp", name: "Overhead Press", dose: "3 × 6", cat: "upper",
-        steps: ["Barbell or dumbbells at shoulder height, core braced, glutes tight.", "Press straight overhead, head moves slightly forward at the top.", "Lock out with the bar over your mid-foot, lower under control.", "3 sets of 6."],
-        cue: "<b>Brace the core, don't arch the low back.</b> Ribs down as you press." },
-      { id: "b_rollout", name: "Ab Wheel Rollout", dose: "3 × 8–10", cat: "abs",
-        steps: ["Kneel on a mat, hands on the ab wheel handles, wheel in front of you.", "Brace hard, roll out slowly, keeping your back flat — not sagging.", "Go only as far as you can keep the low back from arching.", "Roll back in, squeezing the abs. 3 sets of 8–10.", "No wheel? Sub a weighted plank (plate on your back) for the same job."],
-        cue: "<b>Anti-extension — resist the arch.</b> Different skill than your other moves; braces the core against load, which carries straight into your heavier lifts." },
-      { id: "b_dbrow", name: "DB Row or Cable Row", dose: "4 × 8", cat: "upper",
-        steps: ["DB row: one hand and knee on a bench, row the dumbbell to your hip, elbow back.", "Or cable row: seated, chest up, pull to your lower ribs, squeeze the blades.", "Control the return to a full stretch.", "4 sets of 8."],
-        cue: "<b>Squeeze at the top, full stretch at the bottom.</b> Second back-builder of the day." },
-      { id: "b_facepull", name: "Face Pulls", dose: "3 × 15", cat: "upper",
-        steps: ["Cable or band at face height, rope or ends in each hand.", "Pull toward your forehead, elbows high and wide.", "Rotate so knuckles point behind you at the end, control back.", "3 sets of 15 — both days, on purpose."],
-        cue: "<b>Both days on purpose.</b> Best insurance against rounding from all the pressing." },
-      { id: "b_seatedwiper", name: "Seated Windshield Wiper", dose: "3 × 10/side", cat: "abs",
-        steps: ["Sit on the floor, lean back slightly on your hands behind you for support.", "Lift your legs together and sweep them side to side, under control.", "Keep the movement coming from rotating the hips/legs together, not kicking.", "3 sets of 10 per side."],
-        cue: "<b>Lean back enough to stay stable, not so far you lose tension.</b> Slow and controlled beats fast swinging." },
-      { id: "b_dips", name: "Dips or Barbell Curl", dose: "3 × 8–10", cat: "upper",
-        steps: ["Dips: lower until upper arms are ~parallel, press back up, slight forward lean for chest.", "Or Barbell Curl: elbows pinned to sides, curl up, control down.", "3 sets of 8–10 — muscle-building range.", "Pick one; alternate week to week."],
-        cue: "<b>Hypertrophy reps (8–10).</b> Controlled, full range, feel the muscle." },
-    ]
-  }
+const COMPLEX = [
+  { id: "rows", n: "Rows", r: "5",
+    steps: ["Hinge at the hips with a flat back, bell hanging straight below your shoulder.", "Row the bell to your hip, driving the elbow back and up.", "Squeeze the shoulder blade at the top, lower under control.", "Single-arm: 5 each side. Free hand on a thigh or bench for support."],
+    cue: "<b>Hips back, spine neutral.</b> Don't twist the torso to heave the bell up." },
+  { id: "cleans", n: "Cleans", r: "5",
+    steps: ["Start with the bell hanging between your legs in a hinge.", "Snap the hips forward and pull the bell up close to your body.", "Whip the hand around the bell so it lands in the rack: forearm vertical, bell resting on the forearm and chest.", "Lower back to the hang by hinging, guiding the bell back between the legs."],
+    cue: "<b>Hips drive it, arm guides it.</b> Keep the bell tight to the body, like zipping a jacket. A loud bang on the forearm means it traveled too wide." },
+  { id: "swings", n: "Swings", r: "5",
+    steps: ["Feet shoulder-width, bell a foot in front of you. Hinge, hike the bell back between the thighs.", "Snap the hips forward hard and let the bell float to chest height.", "Stand tall at the top: glutes squeezed, ribs down, arms relaxed.", "Let it fall back, hinge, and hike into the next rep."],
+    cue: "<b>It's a hinge, not a squat.</b> The arms are hooks. If the bell goes above shoulder height you're lifting it with the arms." },
+  { id: "goblet", n: "Goblet Squats", r: "5",
+    steps: ["Hold the bell by the horns against your chest, elbows pointing down.", "Sit down between your hips, chest tall, elbows inside the knees.", "Go as deep as you can keep the heels down and the back flat.", "Drive up through the whole foot."],
+    cue: "<b>Chest tall, knees track over toes.</b> The bell is a counterweight: use it to sit deeper." },
+  { id: "curls", n: "Bicep Curls", r: "5",
+    steps: ["Stand tall, bell by the horns or handle in front of your thighs.", "Elbows pinned to your sides, curl the bell up to the chest.", "Squeeze at the top, lower slowly to full extension."],
+    cue: "<b>No swinging.</b> If the hips kick forward, the bell is too heavy for this link of the chain." },
+  { id: "triext", n: "Tricep Extensions", r: "5",
+    steps: ["Hold the bell upside down by the horns with both hands, overhead.", "Keep the elbows pointing forward and bend them to lower the bell behind your head.", "Extend back to lockout without flaring the elbows."],
+    cue: "<b>Ribs down, glutes tight.</b> Don't let the low back arch to cheat the lockout." },
+  { id: "pullovers", n: "Pullovers", r: "5",
+    steps: ["Lie on your back, knees bent, bell held by the horns over your chest.", "Keeping the arms nearly straight, lower the bell in an arc back over your head toward the floor.", "Pull it back over the chest using the lats, not by bending the elbows."],
+    cue: "<b>Low back stays flat on the floor.</b> If the ribs flare at the bottom, shorten the range." },
+  { id: "halos", n: "Alternating Halos", r: "10",
+    steps: ["Stand tall, bell held upside down by the horns at chest height.", "Circle the bell around your head, keeping it close to the neck.", "Alternate direction each rep: one clockwise, one counter-clockwise.", "Stay tall: elbows tight, ribs down, no leaning."],
+    cue: "<b>Only the shoulders move.</b> If your torso sways, the bell is too far from your head." },
+  { id: "pushups", n: "Pushups", r: "10",
+    steps: ["Hands under the shoulders, on the floor or gripping bell handles for a deeper range.", "Body in a straight line from head to heels, glutes and abs tight.", "Lower the chest to the floor with the elbows at about 45 degrees.", "Press up to full lockout."],
+    cue: "<b>Plank first, push second.</b> Hips don't sag. On bell handles, keep the wrists straight and the bells from rocking." }
+];
+const MV_BY_ID = Object.fromEntries(COMPLEX.map(m => [m.id, m]));
+
+const PULLUP = {
+  id: "pullups", n: "Pull-ups (max)",
+  steps: ["Hang from the bar with a full-grip overhand grip, shoulders pulled down and away from the ears.", "Pull your chest toward the bar, driving the elbows down and back.", "Chin clears the bar, then lower to a full hang with control.", "Stop the set when a rep would need kipping or a half range. Count only clean reps."],
+  cue: "<b>Same standard every round.</b> Full hang to chin over bar, so the rep counts are comparable round to round."
 };
 
-const CAT_LABEL = { upper: "Upper Body", abs: "Abs", lower: "Lower Body" };
-let currentTab = 'train';
-let currentDay = 'A';
-let historyView = 'week';
+const CORE = [
+  { id: "cablecrunch", name: "Cable Crunch", dose: "12–15 reps", loadLabel: "Stack (lb)",
+    steps: ["Kneel below a high cable with a rope behind your neck.", "Hips stay fixed. Curl the torso down, elbows toward the thighs.", "Squeeze the abs hard at the bottom, control back up."],
+    cue: "<b>Curl from the ribs, not the hips.</b> Hips fixed, elbows to thighs." },
+  { id: "reversecrunch", name: "Reverse Crunch", dose: "10–12 reps", loadLabel: "Load",
+    steps: ["Lie on your back, hips and knees bent to 90 degrees, hands anchored overhead or at your sides.", "Curl the pelvis up toward the ribs, lifting the hips off the floor.", "Lower slowly until the tailbone touches down."],
+    cue: "<b>Curl the pelvis, don't swing.</b> Momentum from the legs means you skipped the abs." },
+  { id: "deadbug", name: "Weighted Dead Bug", dose: "8 / side", loadLabel: "Weight (lb)",
+    steps: ["Lie on your back holding a light weight straight over your chest, hips and knees bent to 90 degrees.", "Press the low back into the floor and exhale all the air out.", "Lower the opposite arm and leg toward the floor without letting the back arch.", "Return and switch sides."],
+    cue: "<b>Low back glued to the floor.</b> If it lifts, shorten the range. Slow beats heavy." },
+  { id: "pullthrough", name: "Plank Pull-Through", dose: "8–10 / side", loadLabel: "Bell (lb)",
+    steps: ["High plank with feet wide, a kettlebell on the floor beside one hand.", "Reach under your body with the opposite hand, grab the bell and drag it across to the other side.", "Switch hands and repeat in the other direction."],
+    cue: "<b>Hips stay square.</b> The bell moves, the pelvis doesn't. Wider feet if the hips rotate." }
+];
+const CORE_BY_ID = Object.fromEntries(CORE.map(c => [c.id, c]));
+const PAIRS = [["cablecrunch", "deadbug"], ["reversecrunch", "pullthrough"]];
 
+let tab = 'train';
+const openCx = new Set();   // round index with complex list open
+const openMv = new Set();   // move ids expanded
+const openCore = new Set(); // "i-s" core cue open
+const openG = new Set();    // guide cards expanded
+
+const KEY = 'kb_complex_logs';
 function todayKey() {
   const d = new Date();
   return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 }
-function loadAllLogs() {
-  try { return JSON.parse(localStorage.getItem('loadout_logs') || '{}'); } catch { return {}; }
-}
-function saveAllLogs(logs) {
-  try { localStorage.setItem('loadout_logs', JSON.stringify(logs)); } catch {}
-}
-// logs shape: { "2026-10-23": { "a_bench": { weight: "135", done: true }, ... } }
+function loadLogs() { try { return JSON.parse(localStorage.getItem(KEY) || '{}'); } catch { return {}; } }
+function saveLogs(l) { try { localStorage.setItem(KEY, JSON.stringify(l)); } catch {} }
+function esc(s) { return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function fmtDate(d) { return new Date(d + 'T00:00:00').toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }); }
 
-function getTodayState() {
-  const logs = loadAllLogs();
-  return logs[todayKey()] || {};
+function newRound(i) {
+  const p = PAIRS[i % PAIRS.length];
+  return { cx: false, pu: "", core1: p[0], cl1: "", cd1: false, core2: p[1], cl2: "", cd2: false };
 }
-function setTodayEntry(id, patch) {
-  const logs = loadAllLogs();
-  const tk = todayKey();
-  if (!logs[tk]) logs[tk] = {};
-  logs[tk][id] = { ...(logs[tk][id] || {}), ...patch };
-  saveAllLogs(logs);
+function normalize(r, i) {
+  // migrate older single-core rounds
+  if (r.core1 === undefined) {
+    const first = r.core || newRound(i).core1;
+    r.core1 = first; r.cl1 = r.cl || ""; r.cd1 = !!r.cd;
+    r.core2 = first === 'deadbug' ? 'cablecrunch' : 'deadbug'; r.cl2 = ""; r.cd2 = false;
+  }
+  return r;
 }
-function getLastWeight(id) {
-  const logs = loadAllLogs();
+function getDay(logs) {
   const tk = todayKey();
-  const dates = Object.keys(logs).filter(d => d !== tk).sort().reverse();
-  for (const d of dates) {
-    if (logs[d][id] && logs[d][id].weight) return { weight: logs[d][id].weight, date: d };
+  if (!logs[tk]) logs[tk] = { bell: "", n: 4, rounds: [] };
+  const day = logs[tk];
+  day.rounds.forEach((r, i) => normalize(r, i));
+  while (day.rounds.length < day.n) day.rounds.push(newRound(day.rounds.length));
+  return day;
+}
+function activeRounds(day) { return day.rounds.slice(0, day.n).map((r, i) => normalize(r, i)); }
+function isComplete(r) { return r.cx && r.pu !== "" && r.cd1 && r.cd2; }
+function puTotal(rounds) { return rounds.reduce((s, r) => s + (parseInt(r.pu, 10) || 0), 0); }
+
+function lastCoreLoad(id) {
+  const logs = loadLogs(), tk = todayKey();
+  for (const d of Object.keys(logs).filter(d => d !== tk).sort().reverse()) {
+    const rs = activeRounds(logs[d]).reverse();
+    for (const r of rs) {
+      if (r.core2 === id && r.cl2) return { v: r.cl2, d };
+      if (r.core1 === id && r.cl1) return { v: r.cl1, d };
+    }
   }
   return null;
 }
+function lastSession() {
+  const logs = loadLogs(), tk = todayKey();
+  const d = Object.keys(logs).filter(d => d !== tk && activeRounds(logs[d]).some(isComplete)).sort().reverse()[0];
+  return d ? { d, ...logs[d] } : null;
+}
+
+function detailHtml(m) {
+  return `<div class="how-label">How to do it</div>
+    <ol class="how-steps">${m.steps.map(s => `<li>${s}</li>`).join('')}</ol>
+    <div class="cue">${m.cue}</div>`;
+}
+
+const CHECK_SVG = `<svg viewBox="0 0 24 24" fill="none"><path d="M4 12l5 5L20 6" stroke="#0f1012" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+
+function coreStep(r, i, s) {
+  const id = r['core' + s], core = CORE_BY_ID[id], lc = lastCoreLoad(id), key = `${i}-${s}`;
+  return `<div class="step ${r['cd' + s] ? 'done' : ''}">
+    <div class="step-top" data-act="cd" data-i="${i}" data-s="${s}">
+      <div class="check">${CHECK_SVG}</div>
+      <div class="step-body"><div class="step-name"><span class="tag" style="background:var(--rust)"></span>${esc(core.name)}</div>
+        <div class="step-dose">${esc(core.dose)} &middot; Core ${s}</div></div>
+      <div class="info ${openCore.has(key) ? 'on' : ''}" data-act="coreinfo" data-i="${i}" data-s="${s}">i</div>
+    </div>
+    ${openCore.has(key) ? `<div class="drawer">${detailHtml(core)}</div>` : ''}
+    <div class="inputs">
+      <div class="field"><label class="mini-label">Exercise</label>
+        <select data-field="core" data-i="${i}" data-s="${s}">${CORE.map(c => `<option value="${c.id}" ${c.id === id ? 'selected' : ''}>${c.name}</option>`).join('')}</select></div>
+      <div class="field" style="flex:0 0 38%"><label class="mini-label">${esc(core.loadLabel)}</label>
+        <input type="text" inputmode="decimal" placeholder="${lc ? 'last: ' + esc(lc.v) : 'BW'}" value="${esc(r['cl' + s])}" data-field="cl" data-i="${i}" data-s="${s}"></div>
+    </div>
+    ${lc ? `<div class="last">Last time: <b>${esc(lc.v)}</b> on ${fmtDate(lc.d)}</div>` : ''}
+  </div>`;
+}
 
 function renderTrain() {
-  const day = PLAN[currentDay];
-  const state = getTodayState();
-  const c = document.getElementById('content');
-  let html = `
-    <div class="section">
-      <div class="daypicker">
-        <div class="daybtn ${currentDay==='A'?'active':''}" data-day="A">Day A</div>
-        <div class="daybtn ${currentDay==='B'?'active':''}" data-day="B">Day B</div>
+  const logs = loadLogs();
+  const day = getDay(logs);
+  const rounds = activeRounds(day);
+  const prev = lastSession();
+  const bellHint = prev && prev.bell ? `last: ${prev.bell}` : 'e.g. 53 lb';
+
+  let html = `<div class="section">
+    <div class="card setup">
+      <div class="field"><label for="bell">Bell weight</label>
+        <input type="text" id="bell" inputmode="decimal" placeholder="${esc(bellHint)}" value="${esc(day.bell)}" data-field="bell"></div>
+      <div class="field" style="flex:0 0 auto"><label>Rounds</label>
+        <div class="stepper"><button data-act="nminus">&minus;</button><span>${day.n}</span><button data-act="nplus">+</button></div></div>
+    </div>
+    <div class="progress">
+      <div class="progress-top"><span id="progText"></span><span id="puText"></span></div>
+      <div class="bar"><div id="progBar"></div></div>
+    </div>`;
+
+  rounds.forEach((r, i) => {
+    html += `<div class="card round ${isComplete(r) ? 'complete' : ''}" data-round="${i}">
+      <div class="round-head"><div class="round-title">Round ${i + 1}</div><div class="round-flag">${isComplete(r) ? 'done' : ''}</div></div>
+
+      <div class="step ${r.cx ? 'done' : ''}">
+        <div class="step-top" data-act="cx" data-i="${i}">
+          <div class="check">${CHECK_SVG}</div>
+          <div class="step-body"><div class="step-name"><span class="tag" style="background:var(--iron)"></span>KB Complex</div>
+            <div class="step-dose">9 moves, no put-down</div></div>
+          <div class="info ${openCx.has(i) ? 'on' : ''}" data-act="cxinfo" data-i="${i}">i</div>
+        </div>
+        ${openCx.has(i) ? `<div class="drawer"><ol class="mv-list">${COMPLEX.map((m, k) => `
+          <li class="mv ${openMv.has(m.id) ? 'open' : ''}">
+            <div class="mv-row" data-act="mv" data-m="${m.id}"><span class="nm"><i class="num">${k + 1}</i>${m.n}</span><b>${m.r}&times;</b></div>
+            ${openMv.has(m.id) ? `<div class="mv-detail">${detailHtml(m)}</div>` : ''}
+          </li>`).join('')}</ol></div>` : ''}
       </div>
-      <div class="section-intro">Upper and abs alternate — finish all sets of one move, then go straight to the next, no regrouping by category. Rest ~90 sec–2 min on main lifts, ~45–60 sec on accessories. Log the weight you used; it feeds History.</div>`;
 
-  day.items.forEach((item, idx) => {
-    const entry = state[item.id] || {};
-    const done = entry.done ? 'done' : '';
-    html += `
-      <div class="ex ${done}" data-id="${item.id}">
-        <div class="ex-top" data-toggle="${item.id}">
-          <div class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12l5 5L20 6" stroke="#0f1012" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-          <div class="ex-body">
-            <div class="ex-name"><span class="dot" style="background:var(--${item.cat}-c);margin-right:7px;vertical-align:middle;"></span>${idx+1}. ${item.name}</div>
-            <div class="ex-dose">${item.dose} &middot; ${CAT_LABEL[item.cat]}</div>
-          </div>
-          <div class="info" data-info="${item.id}">i</div>
+      <div class="step ${r.pu !== '' ? 'done' : ''}">
+        <div class="step-top" style="cursor:default">
+          <div class="check">${CHECK_SVG}</div>
+          <div class="step-body"><div class="step-name"><span class="tag" style="background:var(--iron)"></span>Max Pull-ups</div>
+            <div class="step-dose">clean reps, checks itself</div></div>
+          <div class="info ${openMv.has('pullups-' + i) ? 'on' : ''}" data-act="puinfo" data-i="${i}">i</div>
+          <div style="width:76px"><input type="text" inputmode="numeric" placeholder="reps" value="${esc(r.pu)}" data-field="pu" data-i="${i}"></div>
         </div>
-        <div class="ex-how">
-          <div class="how-label">How to do it</div>
-          <ol class="how-steps">${item.steps.map(s => `<li>${s}</li>`).join('')}</ol>
-          <div class="how-cue">${item.cue}</div>
-        </div>
-        <div class="logrow">
-          <label for="w_${item.id}">Weight</label>
-          <input type="text" inputmode="decimal" id="w_${item.id}" placeholder="${(() => { const lw = getLastWeight(item.id); return lw ? `last: ${lw.weight}` : 'e.g. 35 lb or BW'; })()}" value="${entry.weight || ''}" data-weight="${item.id}">
-          <span class="saved-flag" id="flag_${item.id}">saved</span>
-        </div>
-        ${(() => { const lw = getLastWeight(item.id); return lw ? `<div class="lastweight">Last time: <b>${lw.weight}</b> on ${new Date(lw.date+'T00:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric'})}</div>` : ''; })()}
-      </div>`;
+        ${openMv.has('pullups-' + i) ? `<div class="drawer">${detailHtml(PULLUP)}</div>` : ''}
+      </div>
+
+      ${coreStep(r, i, 1)}
+      ${coreStep(r, i, 2)}
+    </div>`;
   });
 
-  html += `<div class="reset-wrap"><button class="reset" id="resetBtn">Clear today's log</button></div></div>`;
-  c.innerHTML = html;
-  attachTrain();
+  html += `<div class="reset-wrap"><button class="reset" data-act="reset">Clear today's log</button></div></div>`;
+  document.getElementById('content').innerHTML = html;
+  updateProgress();
 }
 
-function attachTrain() {
-  document.querySelectorAll('.daybtn').forEach(b => {
-    b.addEventListener('click', () => { currentDay = b.dataset.day; renderTrain(); });
-  });
-  document.querySelectorAll('[data-toggle]').forEach(el => {
-    el.addEventListener('click', (e) => {
-      if (e.target.closest('.info')) return;
-      const id = el.dataset.toggle;
-      const state = getTodayState();
-      const nowDone = !(state[id] && state[id].done);
-      setTodayEntry(id, { done: nowDone });
-      el.closest('.ex').classList.toggle('done', nowDone);
-      if (navigator.vibrate && nowDone) navigator.vibrate(8);
-    });
-  });
-  document.querySelectorAll('[data-info]').forEach(el => {
-    el.addEventListener('click', (e) => {
-      e.stopPropagation();
-      el.closest('.ex').classList.toggle('show-cue');
-    });
-  });
-  document.querySelectorAll('[data-weight]').forEach(input => {
-    let t;
-    input.addEventListener('input', () => {
-      const id = input.dataset.weight;
-      clearTimeout(t);
-      t = setTimeout(() => {
-        setTodayEntry(id, { weight: input.value });
-        const flag = document.getElementById('flag_'+id);
-        flag.classList.add('show');
-        setTimeout(() => flag.classList.remove('show'), 1200);
-      }, 400);
-    });
-  });
-  document.getElementById('resetBtn').addEventListener('click', () => {
-    const logs = loadAllLogs();
-    delete logs[todayKey()];
-    saveAllLogs(logs);
-    renderTrain();
+function updateProgress() {
+  const logs = loadLogs();
+  const day = getDay(logs);
+  const rounds = activeRounds(day);
+  let steps = 0;
+  rounds.forEach(r => { steps += (r.cx ? 1 : 0) + (r.pu !== '' ? 1 : 0) + (r.cd1 ? 1 : 0) + (r.cd2 ? 1 : 0); });
+  const total = rounds.length * 4;
+  const full = rounds.filter(isComplete).length;
+  const pt = document.getElementById('progText'), pb = document.getElementById('progBar'), pu = document.getElementById('puText');
+  if (!pt) return;
+  pt.textContent = `${full} of ${rounds.length} rounds complete`;
+  pb.style.width = total ? (steps / total * 100) + '%' : '0';
+  const tot = puTotal(rounds);
+  pu.textContent = tot ? `${tot} pull-ups` : '';
+  document.querySelectorAll('.round').forEach(el => {
+    const r = rounds[+el.dataset.round];
+    if (!r) return;
+    const c = isComplete(r);
+    el.classList.toggle('complete', c);
+    el.querySelector('.round-flag').textContent = c ? 'done' : '';
+    el.querySelectorAll('.step')[1].classList.toggle('done', r.pu !== '');
   });
 }
 
-function allExercises() {
-  return [...PLAN.A.items, ...PLAN.B.items];
+function mutate(fn) {
+  const logs = loadLogs();
+  const day = getDay(logs);
+  fn(day);
+  saveLogs(logs);
+}
+
+function guideItem(m, sub) {
+  return `<div class="mv ${openG.has(m.id) ? 'open' : ''}">
+    <div class="mv-row" data-act="g" data-m="${m.id}"><span>${esc(m.n || m.name)}</span><span class="sub">${esc(sub)}</span></div>
+    ${openG.has(m.id) ? `<div class="mv-detail">${detailHtml(m)}</div>` : ''}
+  </div>`;
+}
+function renderGuide() {
+  let html = `<div class="section">
+    <div class="section-intro">Every move in the workout. Tap one to see how to do it.</div>
+    <div class="g-label">KB Complex &middot; one pass, no put-down</div>
+    <div class="card g-card">${COMPLEX.map(m => guideItem(m, m.r + '×')).join('')}</div>
+    <div class="g-label">Between rounds</div>
+    <div class="card g-card">${guideItem(PULLUP, 'max reps')}</div>
+    <div class="g-label core">Core &middot; pick 2 per round</div>
+    <div class="card g-card">${CORE.map(c => guideItem(c, c.dose)).join('')}</div>
+  </div>`;
+  document.getElementById('content').innerHTML = html;
 }
 
 function renderHistory() {
-  const c = document.getElementById('content');
-  const logs = loadAllLogs();
-  const dates = Object.keys(logs).sort().reverse();
-
-  const now = new Date();
-  const cutoff = new Date(now);
-  if (historyView === 'week') cutoff.setDate(now.getDate() - 7);
-  else cutoff.setDate(now.getDate() - 30);
-
-  const inRange = dates.filter(d => new Date(d + 'T00:00:00') >= cutoff);
-
-  // summary stats
-  let sessionsLogged = inRange.filter(d => Object.values(logs[d]).some(e => e.done)).length;
-  let liftsLogged = 0;
-  inRange.forEach(d => { liftsLogged += Object.values(logs[d]).filter(e => e.weight).length; });
+  const logs = loadLogs();
+  const dates = Object.keys(logs).sort().reverse().filter(d => activeRounds(logs[d]).some(r => r.cx || r.pu !== '' || r.cd1 || r.cd2));
+  const cutoff = new Date(); cutoff.setDate(cutoff.getDate() - 30);
+  const recent = dates.filter(d => new Date(d + 'T00:00:00') >= cutoff);
+  const best = Math.max(0, ...dates.map(d => puTotal(activeRounds(logs[d]))));
 
   let html = `<div class="section">
-    <div class="hist-toggle">
-      <button data-hv="week" class="${historyView==='week'?'active':''}">This Week</button>
-      <button data-hv="month" class="${historyView==='month'?'active':''}">This Month</button>
-    </div>
     <div class="summary-band">
-      <div class="summary-stat"><div class="num">${sessionsLogged}</div><div class="lbl">sessions</div></div>
-      <div class="summary-stat"><div class="num">${liftsLogged}</div><div class="lbl">weights logged</div></div>
+      <div class="summary-stat"><div class="num">${recent.length}</div><div class="lbl">sessions / 30d</div></div>
+      <div class="summary-stat"><div class="num">${best}</div><div class="lbl">best pull-up total</div></div>
     </div>`;
-
-  if (inRange.length === 0) {
-    html += `<div class="hist-empty">No logged sessions in this window yet.<br>Check off exercises and log weights in Train.</div></div>`;
-    c.innerHTML = html;
-    attachHistory();
+  if (!dates.length) {
+    html += `<div class="hist-empty">No sessions logged yet.<br>Log rounds in Train and they show up here.</div></div>`;
+    document.getElementById('content').innerHTML = html;
     return;
   }
-
-  allExercises().forEach(item => {
-    const entries = inRange
-      .map(d => ({ date: d, e: logs[d][item.id] }))
-      .filter(x => x.e && (x.e.weight || x.e.done))
-      .sort((a,b) => b.date.localeCompare(a.date));
-    if (entries.length === 0) return;
-
-    const weighted = entries.filter(x => x.e.weight);
-    let trendHtml = '';
-    if (weighted.length >= 2) {
-      const latest = parseFloat(weighted[0].e.weight);
-      const earliest = parseFloat(weighted[weighted.length-1].e.weight);
-      if (!isNaN(latest) && !isNaN(earliest)) {
-        if (latest > earliest) trendHtml = `<div class="hist-trend trend-up">↑ up from ${weighted[weighted.length-1].e.weight} to ${weighted[0].e.weight}</div>`;
-        else if (latest < earliest) trendHtml = `<div class="hist-trend trend-down">↓ down from ${weighted[weighted.length-1].e.weight} to ${weighted[0].e.weight}</div>`;
-        else trendHtml = `<div class="hist-trend trend-flat">→ holding at ${latest}</div>`;
-      }
+  dates.slice(0, 12).forEach((d, idx) => {
+    const day = logs[d], rs = activeRounds(day);
+    const full = rs.filter(isComplete).length;
+    const pus = rs.map(r => r.pu === '' ? '–' : r.pu).join(' · ');
+    const tot = puTotal(rs);
+    const coreLines = rs.map(r => [[r.core1, r.cl1, r.cd1], [r.core2, r.cl2, r.cd2]]
+      .filter(c => c[2] || c[1]).map(c => `${CORE_BY_ID[c[0]].name}${c[1] ? ' ' + esc(c[1]) : ''}`).join(' + '))
+      .filter(Boolean).map((t, k) => `<div>R${k + 1}: ${t}</div>`).join('');
+    let trend = '';
+    const older = dates[idx + 1];
+    if (older) {
+      const ot = puTotal(activeRounds(logs[older]));
+      if (tot > ot) trend = `<div class="trend-up">↑ pull-ups up from ${ot} to ${tot}</div>`;
+      else if (tot < ot) trend = `<div class="trend-down">↓ pull-ups down from ${ot} to ${tot}</div>`;
+      else trend = `<div class="trend-flat">→ pull-ups holding at ${tot}</div>`;
     }
-
-    html += `<div class="hist-card">
-      <div class="hist-ex-name">${item.name}</div>
-      <div class="hist-entries">
-        ${entries.slice(0,6).map(x => {
-          const dLabel = new Date(x.date+'T00:00:00').toLocaleDateString('en-US', {month:'short', day:'numeric'});
-          return `<div class="hist-entry"><span class="d">${dLabel}</span><span class="w">${x.e.weight ? x.e.weight : (x.e.done ? '✓ done' : '')}</span></div>`;
-        }).join('')}
-      </div>
-      ${trendHtml}
+    html += `<div class="card">
+      <div class="hist-date">${fmtDate(d)}<span>${full}/${rs.length} rounds</span></div>
+      <div class="hist-row"><span>Bell</span><span class="v">${esc(day.bell || '–')}</span></div>
+      <div class="hist-row"><span>Pull-ups</span><span class="v">${pus}${tot ? ' = ' + tot : ''}</span></div>
+      <div class="hist-row"><span>Core</span><span class="v">${coreLines || '–'}</span></div>
+      ${trend}
     </div>`;
   });
-
   html += `</div>`;
-  c.innerHTML = html;
-  attachHistory();
+  document.getElementById('content').innerHTML = html;
 }
 
-function attachHistory() {
-  document.querySelectorAll('[data-hv]').forEach(b => {
-    b.addEventListener('click', () => { historyView = b.dataset.hv; renderHistory(); });
-  });
-}
+function render() { tab === 'train' ? renderTrain() : tab === 'guide' ? renderGuide() : renderHistory(); }
 
-function render() {
-  if (currentTab === 'train') renderTrain();
-  else renderHistory();
-}
+function toggle(set, k) { set.has(k) ? set.delete(k) : set.add(k); }
 
-document.querySelectorAll('.tab').forEach(t => {
-  t.addEventListener('click', () => {
-    document.querySelectorAll('.tab').forEach(x => x.classList.remove('active'));
-    t.classList.add('active');
-    currentTab = t.dataset.tab;
-    render();
-  });
+const content = document.getElementById('content');
+content.addEventListener('click', e => {
+  const el = e.target.closest('[data-act]');
+  if (!el) return;
+  const act = el.dataset.act, i = +el.dataset.i, s = el.dataset.s;
+  if (act === 'cx') { mutate(d => { d.rounds[i].cx = !d.rounds[i].cx; }); renderTrain(); if (navigator.vibrate) navigator.vibrate(8); }
+  else if (act === 'cd') { mutate(d => { d.rounds[i]['cd' + s] = !d.rounds[i]['cd' + s]; }); renderTrain(); if (navigator.vibrate) navigator.vibrate(8); }
+  else if (act === 'cxinfo') { toggle(openCx, i); renderTrain(); }
+  else if (act === 'mv') { toggle(openMv, el.dataset.m); renderTrain(); }
+  else if (act === 'puinfo') { toggle(openMv, 'pullups-' + i); renderTrain(); }
+  else if (act === 'coreinfo') { toggle(openCore, `${i}-${s}`); renderTrain(); }
+  else if (act === 'g') { toggle(openG, el.dataset.m); renderGuide(); }
+  else if (act === 'nplus') { mutate(d => { d.n = Math.min(8, d.n + 1); }); renderTrain(); }
+  else if (act === 'nminus') { mutate(d => { d.n = Math.max(1, d.n - 1); }); renderTrain(); }
+  else if (act === 'reset') {
+    const logs = loadLogs(); delete logs[todayKey()]; saveLogs(logs);
+    openCx.clear(); openCore.clear(); openMv.clear(); renderTrain();
+  }
 });
+content.addEventListener('input', e => {
+  const f = e.target.dataset.field; if (!f) return;
+  const i = +e.target.dataset.i, s = e.target.dataset.s, v = e.target.value;
+  if (f === 'bell') mutate(d => { d.bell = v; });
+  else if (f === 'pu') { mutate(d => { d.rounds[i].pu = v.trim(); }); updateProgress(); }
+  else if (f === 'cl') mutate(d => { d.rounds[i]['cl' + s] = v; });
+});
+content.addEventListener('change', e => {
+  if (e.target.dataset.field !== 'core') return;
+  const i = +e.target.dataset.i, s = e.target.dataset.s, v = e.target.value;
+  mutate(d => { d.rounds[i]['core' + s] = v; d.rounds[i]['cl' + s] = ""; });
+  renderTrain();
+});
+document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => {
+  document.querySelectorAll('.tab').forEach(x => x.classList.remove('active'));
+  t.classList.add('active'); tab = t.dataset.tab; render();
+}));
 
 render();
 </script>
