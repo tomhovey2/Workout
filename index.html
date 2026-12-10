@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#0f1012">
@@ -38,7 +38,7 @@
   .field label, .mini-label { display: block; font-size: 10px; font-weight: 700; color: var(--dim); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 6px; }
   input[type=text], select {
     width: 100%; background: var(--bg); border: 1px solid var(--line); border-radius: 9px;
-    color: var(--text); font-size: 14px; font-weight: 600; padding: 9px 10px; font-family: inherit; min-width: 0;
+    color: var(--text); font-size: 16px; font-weight: 600; padding: 9px 10px; font-family: inherit; min-width: 0;
   }
   input:focus, select:focus { outline: none; border-color: var(--iron-deep); }
   select { appearance: none; -webkit-appearance: none; }
@@ -122,10 +122,11 @@
   .pu-top { display: flex; justify-content: space-between; align-items: flex-end; }
   .pu-lbl { font-size: 8.5px; font-weight: 700; color: var(--dim); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 2px; }
   .pu-big { font-size: 20px; font-weight: 800; line-height: 1; letter-spacing: -0.03em; }
+  .pu-wk { font-size: 12px; font-weight: 600; color: var(--muted); letter-spacing: 0; margin-left: 8px; }
   .pu-side { text-align: right; font-size: 10px; color: var(--muted); line-height: 1.3; }
   .pu-side b { color: var(--text); font-size: 16px; }
   .pu-add { display: flex; gap: 6px; margin-top: 6px; }
-  .pu-add input { width: 90px; flex: 0 0 90px; padding: 6px 6px; font-size: 14px; border-radius: 8px; text-align: center; }
+  .pu-add input { width: 90px; flex: 0 0 90px; padding: 6px 6px; font-size: 16px; border-radius: 8px; text-align: center; }
   .pu-add [data-pact="add"] { flex: 1; font-size: 14px; padding: 8px 14px; border-radius: 9px; }
   .pu-counter .last { margin-top: 4px; font-size: 10px; }
   .pu-counter .last:empty { display: none; }
@@ -401,7 +402,7 @@ function pullupTotals() {
 function renderCounter() {
   document.getElementById('puCounter').innerHTML = `
     <div class="pu-top">
-      <div><div class="pu-lbl">Total pull-ups</div><div class="pu-big" id="puAll">0</div></div>
+      <div><div class="pu-lbl">Total pull-ups (week)</div><div class="pu-big"><span id="puAll">0</span></div></div>
       <div class="pu-side" id="puSide"></div>
     </div>
     <div class="pu-add">
@@ -416,7 +417,7 @@ function updateCounter() {
   const all = document.getElementById('puAll');
   if (!all) return;
   const t = pullupTotals();
-  all.textContent = t.all.toLocaleString();
+  all.textContent = t.m7.toLocaleString();
   document.getElementById('puSide').innerHTML = `Today <b>${t.today}</b><br>${t.todayWorkout} workout · ${t.todayExtra} extra`;
   const sets = loadExtra()[todayKey()] || [];
   document.getElementById('puSets').innerHTML = sets.length
